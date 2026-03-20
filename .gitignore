@@ -1,0 +1,16 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build
+bin/
+obj/
+
+# Rider/IDE
+.idea/
+.vscode/
+
+# Others
+*.log
+*.tmp
