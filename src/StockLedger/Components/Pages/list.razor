@@ -1,5 +1,65 @@
-﻿<h3>list</h3>
+﻿@page "/hold-stock"
+@rendermode InteractiveServer
+
+<PageTitle>hold-stock</PageTitle>
+
+<h1>保有商品一覧</h1>
+
+@if (forecasts == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>銘柄名</th>
+                <th>購入額</th>
+                <th>株数</th>
+                <th>目標値</th>
+                <th>購入日時</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var forecast in forecasts)
+            {
+                <tr>
+                    <td>@forecast.stockName</td>
+                    <td>@forecast.purchasePrice</td>
+                    <td>@forecast.numberOfStock</td>
+                    <td>@forecast.target</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
 
 @code {
+    private HoldStock[]? forecasts;
 
+    protected override async Task OnInitializedAsync()
+    {
+        // Simulate asynchronous loading to demonstrate streaming rendering
+        await Task.Delay(500);
+        var startDate = DateOnly.FromDateTime(DateTime.Now);
+
+        forecasts = Enumerable.Range(1, 5).Select(index => new HoldStock
+            {
+                stockName = "abc",
+                purchasePrice = 1234,
+                numberOfStock = 2,
+                target = 20,
+
+            }).ToArray();
+    }
+
+    private class HoldStock
+    {
+        public string stockName { get; set; }
+        public decimal purchasePrice { get; set; }
+        public int numberOfStock { get; set; }
+        public int target { get; set; }
+        public DateOnly purchaseDate { get; set; }
+    }
 }
