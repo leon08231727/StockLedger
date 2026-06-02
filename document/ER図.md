@@ -13,7 +13,6 @@ erDiagram
     int order_type "BUY/SELL"
     int quantity
     decimal price "decimal(14,4)" 
-    decimal fee   "decimal(14,4)"
     date order_date
   }
   DIVIDENDS{
