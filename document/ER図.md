@@ -12,7 +12,8 @@ erDiagram
     int stock_id FK
     int order_type "BUY/SELL"
     int quantity
-    decimal price "decimal(14,4)" 
+    decimal price "decimal(14,4)"
+    decimal target_rate "DECIMAL(6,4)"
     date order_date
   }
   DIVIDENDS{
